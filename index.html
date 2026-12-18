@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alvora</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><meta name="theme-color" content="#3d1731">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170b13);--ink:light-dark(#2a1022,#f8e9ee);--soft:light-dark(#f6edf1,#2a1724);--line:light-dark(#e5d5dd,#432a3a);--mute:light-dark(#725566,#c3a3b4);--deep:light-dark(#3d1731,#2d1025);--hot:light-dark(#c2412d,#ff8a70);--on:light-dark(#fff,#2a1022);--pale:#f5dfe4;--sun:#ff9273}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;background:none;border-radius:12px}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+h1,h2,p,ol{margin:0;padding:0}ol{list-style:none}
+h2{font-size:20px;line-height:1.2;font-weight:600;margin-bottom:12px}
+small{font-size:14px;color:var(--mute);display:block;line-height:1.35}
+.view{padding-bottom:96px}
+.box{max-width:1000px;margin:auto;padding:24px max(4vw,18px)}
+.deep{background:var(--deep);color:var(--pale)}
+.top{max-width:1000px;margin:auto;padding:20px max(4vw,18px) 0}
+.top h1{font-size:22px;font-weight:600;line-height:1.2}
+.top p{font-size:15px;opacity:.85}
+.arco{position:relative;max-width:440px;margin:8px auto 0;padding:0 18px 22px}
+.arco svg{display:block;width:100%;height:auto;overflow:visible}
+.arco div{position:absolute;inset:30% 20% auto;text-align:center}
+.arco strong{display:block;font-size:clamp(23px,6.4vw,30px);line-height:1.12;font-weight:600;margin:2px 0 6px}
+.arco span{font-size:15px;display:block;line-height:1.3}
+.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;border-bottom:1px solid var(--line);padding-block:10px}
+.dias button{font-size:14px;line-height:1.25;padding:6px 0}
+.dias b{display:block;font-size:18px;font-weight:600}
+.dias [aria-pressed=true]{background:var(--deep);color:var(--pale)}
+.dias .hj b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.cols{display:grid;gap:32px}
+.marcas{display:grid;gap:8px}
+.marcas button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:center;text-align:start;background:var(--soft);padding:12px 16px;width:100%}
+.marcas i{width:26px;height:26px;border:2px solid var(--hot);border-radius:50%;display:grid;place-items:center}
+.marcas svg{width:14px;visibility:hidden}
+.marcas [aria-pressed=true] i{background:var(--hot);color:var(--on)}.marcas [aria-pressed=true] svg{visibility:visible}
+.marcas b{font-weight:600;display:block}
+label{display:block;font-weight:600;margin:18px 0 6px}
+#tarefa{width:100%;min-height:48px;padding:8px 14px;border:1px solid var(--mute);border-radius:12px;background:var(--bg)}
+#lista li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;padding:9px 12px;margin-inline:-12px;border-radius:12px}
+#lista time{font-weight:600;font-variant-numeric:tabular-nums}
+#lista .foi{color:var(--mute)}#lista .now{background:var(--hot);color:var(--on)}
+.status{min-height:1.4em;margin-top:10px}
+.nav2{display:flex;justify-content:space-between;align-items:center;gap:8px}.nav2 button{width:48px;font-size:24px;line-height:1}
+#sem button{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:start;width:100%;padding:12px 0;border-bottom:1px solid var(--line);border-radius:0}
+#sem time{font-size:14px;line-height:1.2;color:var(--mute)}#sem time b{display:block;font-size:24px;color:var(--ink);font-weight:600}
+#sem .hj time b{color:var(--hot)}#sem b{font-weight:600}
+#sem em{font-style:normal;font-variant-numeric:tabular-nums;font-weight:600}
+#fases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0;font-size:14px}
+#fases b{display:block;font-size:clamp(22px,6vw,30px);font-weight:600;line-height:1.2}#fases .on b{color:var(--sun)}
+#grade{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:440px}
+#grade li{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:14px;border:1px solid #ffffff55}
+#grade .ok{background:var(--sun);border-color:var(--sun);color:#2a1022;font-weight:600}#grade .hj{outline:2px solid var(--pale);outline-offset:2px}
+#conta21{margin-top:18px;max-width:34em}
+.cheio{background:var(--hot);color:var(--on);font-weight:600;padding:10px 20px}
+.deep .cheio{background:var(--sun);color:#2a1022}
+.vazio{border:1px solid var(--mute);padding:10px 20px;font-weight:600}
+.bar{display:grid;grid-template-columns:76px minmax(0,1fr) 44px;gap:12px;align-items:center;padding:8px 0}
+.bar div{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.bar div i{display:block;height:100%;background:var(--hot)}
+.bar em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums}
+.linha{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#baks li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+#baks button{color:var(--hot);font-weight:600;padding:0 8px}
+.abas{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px max(8px,calc(50vw - 260px));z-index:5}
+.abas button{font-size:13px;line-height:1.2;color:var(--mute);padding:6px 0}
+.abas svg{display:block;width:24px;height:24px;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.abas [aria-current]{color:var(--hot);font-weight:600}
+#abre{position:fixed;inset:0;z-index:20;background:#3d1731;color:#f5dfe4;display:grid;place-content:center;justify-items:center;text-align:center;cursor:pointer;transition:opacity .45s}
+#abre.sai{opacity:0;pointer-events:none}
+#abre svg{width:220px;height:auto;display:block}
+#abre b{font-size:46px;font-weight:600;line-height:1.1;margin-top:18px}#abre span{font-size:17px;margin-top:6px}
+#abre.vai .sol{animation:sobe 1.3s cubic-bezier(.2,.8,.2,1) both}
+#abre.vai .hor{animation:abre .7s ease-out both}
+#abre.vai .raio{animation:surge .5s 1s ease-out both}
+#abre.vai b{animation:texto .6s .7s ease-out both}#abre.vai span{animation:texto .6s 1s ease-out both}
+@keyframes sobe{from{transform:translateY(95px)}}
+@keyframes abre{from{transform:scaleX(0)}}.hor{transform-origin:110px 110px}
+@keyframes surge{from{opacity:0}}@keyframes texto{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){#abre *{animation:none!important}#abre{transition:none}}
+@media(min-width:700px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}}
+#login{position:fixed;inset:0;z-index:10;background:#3d1731;color:#f5dfe4;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;padding:24px}#login h1{font-size:30px;font-weight:600}#login p{max-width:22em}#login .cheio{background:#ff9273;color:#2a1022}
+</style></head><body>
+<div id="abre" class="vai"><svg viewBox="0 0 220 130" aria-hidden="true"><defs><clipPath id="c"><path d="M0 0H220V109H0Z"/></clipPath></defs><g class="raio" stroke="#ff9273" stroke-width="4" stroke-linecap="round"><path d="M110 34V18M65 52 54 41M155 52 166 41M46 92 31 88M174 92 189 88"/></g><g clip-path="url(#c)"><circle class="sol" cx="110" cy="106" r="50" fill="#ff9273"/></g><path class="hor" d="M14 111H206" stroke="#f5dfe4" stroke-width="4" stroke-linecap="round"/></svg><b>Alvora</b><span id="ola2"></span></div>
+
+<main>
+<section id="v-hoje" class="view"><div class="deep"><div class="top"><h1 id="ola"></h1><p id="data"></p></div>
+<div class="arco"><svg viewBox="0 0 400 196" aria-hidden="true"><path d="M30 165A170 135 0 0 1 370 165" fill="none" stroke="#ffffff40" stroke-width="4" stroke-linecap="round"/><path id="feito" d="M30 165A170 135 0 0 1 370 165" pathLength="100" fill="none" stroke="var(--sun)" stroke-width="4" stroke-dasharray="0 200"/><circle id="sol" r="13" fill="var(--sun)"/><text id="t1" x="30" y="192" text-anchor="middle" fill="currentColor" font-size="16"></text><text id="t2" x="370" y="192" text-anchor="middle" fill="currentColor" font-size="16"></text></svg><div><span id="a1"></span><strong id="a2"></strong><span id="a3"></span></div></div></div>
+<div class="box" style="padding-block:0"><div class="dias" id="dias"></div></div>
+<div class="box cols"><div><h2>Suas marcações</h2><div class="marcas" id="marcas"></div>
+<div id="agbox"><label for="tarefa">Tarefa do bloco da agência</label><input id="tarefa" maxlength="200" autocomplete="off" placeholder="Ex.: chamar 5 possíveis clientes"></div><small class="status" id="status" role="status">Abrindo sua conta…</small></div>
+<div><h2>Horários</h2><ol id="lista"></ol></div></div></section>
+
+<section id="v-semana" class="view" hidden><div class="deep"><div class="top" style="padding-bottom:20px"><h1>Semana</h1><div class="nav2"><button id="ant" aria-label="Semana anterior">‹</button><p id="faixa"></p><button id="prox" aria-label="Próxima semana">›</button></div></div></div><div class="box"><div id="sem"></div></div></section>
+
+<section id="v-progresso" class="view" hidden><div class="deep"><div class="top" style="padding-bottom:28px"><h1>21 dias para acertar o sono</h1><div id="fases"></div><ol id="grade"></ol><p id="conta21"></p><button class="cheio" id="comecar" style="margin-top:16px" disabled>Começar hoje à noite</button></div></div><div class="box"><h2>Últimos 7 dias</h2><div id="bars"></div></div></section>
+
+<section id="v-conta" class="view" hidden><div class="deep"><div class="top" style="padding-bottom:24px"><h1 id="quem">Sua conta</h1><p id="sinc">Abrindo sua conta…</p></div></div>
+<div class="box cols"><div><button class="vazio" id="sair" style="margin-bottom:24px" hidden>Sair da conta</button><h2>Backup automático</h2><p>Todo dia em que você abre o Alvora, ele guarda uma cópia de tudo na sua conta. Ficam as 30 mais recentes.</p><div class="linha"><button class="cheio" id="agora" disabled>Fazer backup agora</button></div><small class="status" id="bstatus" role="status"></small>
+<h2 style="margin-top:24px">Cópia fora da conta</h2><p>Baixe um arquivo de vez em quando e guarde no seu Drive ou e-mail.</p><div class="linha"><button class="vazio" id="baixar" hidden>Baixar cópia</button><button class="vazio" id="abrirarq" disabled>Restaurar de arquivo</button><input type="file" id="arquivo" accept=".json,application/json" hidden></div></div>
+<div><h2>Cópias guardadas</h2><ol id="baks"></ol></div></div></section>
+</main>
+<nav class="abas" aria-label="Principal" id="abas"></nav>
+
+<script src="config.js"></script><script src="rotina.js"></script><script src="nuvem.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+const FASES=[{dorme:'23:45',tela:'23:00',acorda:'06:45'},{dorme:'23:00',tela:'22:15',acorda:'06:30'},{dorme:'22:30',tela:'21:45',acorda:'06:00'}];
+const MANHA=[[['06:50','Tempo com Deus'],['07:05','Café']],[['06:35','Tempo com Deus'],['06:50','Leitura ou estudo'],['07:05','Café']],[['06:05','Tempo com Deus'],['06:20','Leitura ou estudo'],['07:00','Café']]];
+let DIAS=window.ROTINA_PADRAO,NOME='',rotina=null;
+const HAB=[['sono','Sono'],['deus','Deus'],['mente','Mente'],['corpo','Corpo'],['agencia','Agência']];
+const ABAS=[['hoje','Hoje','<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>'],['semana','Semana','<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>'],['progresso','Progresso','<path d="M5 20v-6M12 20V9M19 20V4"/>'],['conta','Conta','<circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-4 4-5.500 7.500-5.500s6.500 1.500 7.500 5.500"/>']];
+const MES='janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(' ');
+const p2=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const ehData=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s);
+const hoje=()=>add(new Date(),0),seg=d=>add(d,-((d.getDay()+6)%7));
+const fmt=t=>t.replace(/^0/,'').replace(':','h'),min=t=>+t.slice(0,2)*60+ +t.slice(3);
+let sel=hoje(),ultimo=key(sel),semana=seg(sel),inicio=null,db=null,dl=null,pronto=false,aba='hoje',baks=[],bakOk=false,bakDia='',confirma='';
+const reg={},srv={},pend={},fila={};
+const num=d=>inicio?Math.round((d-parse(inicio))/864e5)+1:0,fase=n=>n<=7?0:n<=14?1:2;
+const agenda=d=>{const n=num(d),a=FASES[fase(n)],b=FASES[fase(n+1)];return [[a.acorda,'Acordar'],...MANHA[fase(n)],...DIAS[d.getDay()].r,[b.tela,'Celular longe da cama'],[b.dorme,'Dormir']].sort((x,y)=>x[0]<y[0]?-1:x[0]>y[0]?1:0)};
+const limpa=o=>{const r={};for(const[k]of HAB)if(o&&typeof o[k]==='boolean')r[k]=o[k];if(o&&typeof o.tarefa==='string')r.tarefa=o.tarefa.slice(0,200);return r};
+const total=d=>DIAS[d.getDay()].ag?5:4,feitos=d=>{const v=reg[key(d)]||{};return HAB.filter(h=>v[h[0]]&&(h[0]!=='agencia'||DIAS[d.getDay()].ag)).length};
+
+function dHoje(){
+ const h=hoje(),D=DIAS[sel.getDay()],eh=key(sel)===key(h),ag=agenda(sel),d=new Date(),hr=d.getHours(),hm=p2(hr)+':'+p2(d.getMinutes());
+ const ola=(hr<5?'Boa noite':hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite')+(NOME?', '+NOME:'');
+ $('ola').textContent=ola;$('ola2').textContent=ola;
+ $('data').textContent=D.n+', '+sel.getDate()+' de '+MES[sel.getMonth()];
+ let at=-1;if(eh)ag.forEach((x,i)=>{if(x[0]<=hm)at=i});
+ const a=ag[0][0],z=ag[ag.length-1][0],t=Math.max(0,Math.min(1,(min(hm)-min(a))/(min(z)-min(a)))),px=ag[at+1];
+ $('t1').textContent=fmt(a);$('t2').textContent=fmt(z);
+ $('sol').style.display=eh?'':'none';$('sol').setAttribute('cx',200-170*Math.cos(Math.PI*t));$('sol').setAttribute('cy',165-135*Math.sin(Math.PI*t));
+ $('feito').setAttribute('stroke-dasharray',(eh?t*100:0)+' 200');$('feito').style.display=eh&&t>0?'':'none';
+ $('a1').textContent=eh&&at>=0?'Agora':'Foco do dia';$('a2').textContent=eh&&at>=0?ag[at][1]:D.foco;
+ $('a3').textContent=eh?(px?fmt(px[0])+': '+px[1]:'Boa noite de sono'):D.h;
+ const s=seg(sel);
+ $('dias').innerHTML=[0,1,2,3,4,5,6].map(i=>{const x=add(s,i),k=key(x);return `<button id="d${i}" class="${k===key(h)?'hj':''}" data-k="${k}" aria-pressed="${k===key(sel)}" aria-label="${DIAS[x.getDay()].n}, dia ${x.getDate()}">${DIAS[x.getDay()].c}<b>${x.getDate()}</b></button>`}).join('');
+ $('lista').innerHTML=ag.map((x,i)=>`<li class="${i===at?'now':i<at?'foi':''}"><time>${fmt(x[0])}</time><span>${x[1]}</span></li>`).join('');
+ const v=reg[key(sel)]||{},txt={sono:'Na noite anterior, dormi às '+fmt(FASES[fase(num(sel))].dorme),deus:'Tive meu tempo com Ele',mente:'Li ou estudei, nem que seja uma página',corpo:D.treino?'Fiz o treino':'Comi bem e descansei',agencia:'Fiz o bloco de hoje'};
+ $('marcas').innerHTML=HAB.filter(m=>m[0]!=='agencia'||D.ag).map(m=>`<button id="m-${m[0]}" data-m="${m[0]}" aria-pressed="${!!v[m[0]]}"${!pronto||sel>h?' disabled':''}><i><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></i><span><b>${m[1]}</b><small>${txt[m[0]]}</small></span></button>`).join('');
+ $('agbox').hidden=!D.ag;$('tarefa').disabled=!pronto;if(document.activeElement!==$('tarefa'))$('tarefa').value=v.tarefa||'';
+}
+function dSemana(){
+ const f=add(semana,6),h=key(hoje());
+ $('faixa').textContent=semana.getDate()+' de '+MES[semana.getMonth()]+' a '+f.getDate()+' de '+MES[f.getMonth()];
+ $('sem').innerHTML=[0,1,2,3,4,5,6].map(i=>{const x=add(semana,i),D=DIAS[x.getDay()];return `<button data-k="${key(x)}" class="${key(x)===h?'hj':''}"><time>${D.c}<b>${x.getDate()}</b></time><span><b>${D.foco}</b><small>${D.h}</small></span><em>${x>hoje()?'':feitos(x)+' de '+total(x)}</em></button>`}).join('');
+}
+function dProg(){
+ const h=hoje(),n=num(h);let ok=0;
+ $('fases').innerHTML=FASES.map((f,i)=>`<div${fase(n)===i?' class="on"':''}>Semana ${i+1}<b>${fmt(f.dorme)}</b>acordar ${fmt(f.acorda)}</div>`).join('');
+ $('grade').innerHTML=Array.from({length:21},(_,i)=>{const k=inicio&&key(add(parse(inicio),i)),s=!!(k&&reg[k]&&reg[k].sono);ok+=s;return `<li class="${s?'ok ':''}${k===key(h)?'hj':''}" aria-label="Dia ${i+1}${s?', sono no horário':''}">${i+1}</li>`}).join('');
+ $('conta21').textContent=!inicio?'A primeira noite é hoje: dormir às 23h45. Amanhã vira o dia 1.':n>21?`Você acertou o sono em ${ok} de 21 dias. Continue com 22h30 e 6h00.`:`${ok} ${ok===1?'noite':'noites'} no horário até aqui. Se falhar uma, nada zera: só tente não falhar duas seguidas.`;
+ $('comecar').hidden=!!inicio;$('comecar').disabled=!pronto;
+ const u=[0,1,2,3,4,5,6].map(i=>add(h,-i));
+ $('bars').innerHTML=HAB.map(([k,l])=>{const ds=u.filter(d=>k!=='agencia'||DIAS[d.getDay()].ag),q=ds.filter(d=>(reg[key(d)]||{})[k]).length;return `<div class="bar"><span>${l}</span><div><i style="width:${q/ds.length*100}%"></i></div><em>${q} de ${ds.length}</em></div>`}).join('');
+}
+const nomeBak=id=>{const d=parse(id.slice(0,10));return d.getDate()+' de '+MES[d.getMonth()]+(id.length>10?', antes de restaurar':'')};
+function dConta(){
+ $('agora').disabled=$('abrirarq').disabled=!pronto||!bakOk;$('baixar').hidden=!dl||!pronto;
+ $('baks').innerHTML=baks.length?baks.map(b=>`<li><span>${nomeBak(b.id)}<small>${Object.keys(b.d.days||{}).length} dias guardados</small></span><button data-b="${b.id}"${pronto?'':' disabled'}>${confirma===b.id?'Confirmar restauração':'Restaurar'}</button></li>`).join(''):`<li>${bakOk?'A primeira cópia é criada depois da sua primeira marcação.':'Carregando…'}</li>`;
+}
+function dAbas(){$('abas').innerHTML=ABAS.map(a=>`<button id="a-${a[0]}" data-a="${a[0]}"${a[0]===aba?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${a[2]}</svg>${a[1]}</button>`).join('');for(const a of ABAS)$('v-'+a[0]).hidden=a[0]!==aba}
+const desenha=()=>{dHoje();dSemana();dProg();dConta()};
+function vai(a){solta();aba=a;confirma='';dAbas();desenha();scrollTo(0,0);$('a-'+a).focus({preventScroll:true})}
+const diz=t=>$('status').textContent=t,dizB=t=>$('bstatus').textContent=t,espera=ms=>new Promise(r=>setTimeout(r,ms));
+
+const grava=(path,dados)=>db.doc(path).set(dados).catch(async e=>{if(e&&e.code!=='unavailable')throw e;await espera(1200+Math.random()*800);return db.doc(path).set(dados)});
+function salva(path,dados){
+ pend[path]=(pend[path]||0)+1;diz('Salvando…');
+ const p=(fila[path]||Promise.resolve()).then(()=>grava(path,dados)).then(r=>{srv[path]=dados;diz(r&&r.local?'Salvo neste aparelho. Vai para a nuvem quando a internet voltar.':'Salvo na sua conta.');return true},()=>{diz('Não salvou. Verifique a internet e tente de novo.');return false}).then(ok=>{
+  if(!--pend[path]&&!ok){const s=srv[path];if(path==='config/plano')inicio=s?s.inicio:null;else{const k=path.slice(5),t=(reg[k]||{}).tarefa;reg[k]={...(s||{})};if(t)reg[k].tarefa=t}desenha()}
+  return ok});
+ fila[path]=p;return p}
+function muda(k,c,v){reg[k]={...(reg[k]||{}),[c]:v};return salva('days/'+k,{...reg[k]})}
+
+/* backup */
+const pacote=()=>{const days={};Object.keys(reg).sort().slice(-600).forEach(k=>{days[k]=limpa(reg[k])});return {app:'alvora',criado:new Date().toISOString(),inicio:inicio||null,rotina:rotina?JSON.stringify(rotina):null,days}};
+const leRot=x=>{try{return lerRotina(typeof x==='string'?JSON.parse(x):x)}catch(e){return null}};
+const temDados=()=>inicio||rotina||Object.keys(reg).length;
+async function backup(id){
+ const pk=pacote();await grava('backups/'+id,pk);
+ const velhos=baks.filter(b=>b.id!==id).slice(29);
+ for(const b of velhos)await db.doc('backups/'+b.id).delete().catch(()=>{});
+}
+async function diario(){
+ const k=key(hoje());if(!pronto||!bakOk||!temDados()||bakDia===k)return;
+ bakDia=k;if(baks.some(b=>b.id===k)){dizB('Backup de hoje feito.');return}
+ try{await backup(k);dizB('Backup de hoje feito.')}catch(e){bakDia='';dizB('O backup de hoje não salvou. Tento de novo em instantes.')}
+}
+async function restaura(pk,ok){
+ const ds=Object.entries(pk&&pk.days||{}).filter(([k,v])=>ehData(k)&&v&&typeof v==='object');
+ const rt=leRot(pk&&pk.rotina);if(!pronto||(!ds.length&&!rt&&!ehData(pk&&pk.inicio)))return dizB('Essa cópia não tem dados do Alvora.');
+ dizB('Restaurando…');
+ try{
+  if(temDados())await backup(key(hoje())+'-antes');
+  let falhas=0;
+  for(const[k,v]of ds){reg[k]=limpa(v);if(!await salva('days/'+k,{...reg[k]}))falhas++}
+  if(rt){await grava('config/rotina',{json:JSON.stringify(rt)});rotina=DIAS=rt}
+  if(ehData(pk.inicio)){inicio=pk.inicio;if(!await salva('config/plano',{inicio}))falhas++}
+  dizB(falhas?`${falhas} itens não voltaram. Verifique a internet e restaure de novo.`:ok);
+ }catch(e){dizB('Não restaurei: a cópia de segurança não salvou. Seus dados continuam iguais.')}
+ desenha();
+}
+
+/* ações */
+let rasc=null,timer=null;
+function solta(){clearTimeout(timer);if(rasc){const r=rasc;rasc=null;muda(r.k,'tarefa',r.v).then(diario)}}
+$('abas').onclick=e=>{const b=e.target.closest('button');if(b){if(b.dataset.a==='hoje'&&aba==='hoje')sel=hoje();if(b.dataset.a==='semana')semana=seg(sel);vai(b.dataset.a)}};
+$('dias').onclick=e=>{const b=e.target.closest('button');if(!b)return;solta();sel=parse(b.dataset.k);$('tarefa').blur();desenha();$(b.id).focus()};
+$('sem').onclick=e=>{const b=e.target.closest('button');if(b){sel=parse(b.dataset.k);vai('hoje')}};
+$('ant').onclick=()=>{semana=add(semana,-7);dSemana()};$('prox').onclick=()=>{semana=add(semana,7);dSemana()};
+$('marcas').onclick=e=>{const b=e.target.closest('button');if(!b||!pronto)return;solta();const k=key(sel),c=b.dataset.m;muda(k,c,!(reg[k]||{})[c]).then(diario);desenha();$(b.id).focus()};
+$('tarefa').oninput=e=>{rasc={k:key(sel),v:e.target.value};clearTimeout(timer);timer=setTimeout(solta,800)};
+$('tarefa').onblur=solta;
+$('comecar').onclick=()=>{if(!pronto)return;inicio=key(add(hoje(),1));salva('config/plano',{inicio}).then(diario);desenha()};
+$('agora').onclick=async()=>{solta();if(!temDados())return dizB('Ainda não há nada para guardar.');dizB('Guardando…');try{await backup(key(hoje()));dizB('Backup feito agora.')}catch(e){dizB('Não salvou. Verifique a internet e tente de novo.')}};
+$('baks').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.b;if(confirma!==id){confirma=id;dizB('Os dias dessa cópia vão substituir os atuais. Guardo o estado de agora antes.');return dConta()}confirma='';const x=baks.find(q=>q.id===id);if(x)restaura(x.d,'Cópia restaurada.')};
+$('baixar').onclick=async()=>{try{await dl.save({filename:'alvora-'+key(hoje())+'.json',data:JSON.stringify(pacote(),null,1)});dizB('Arquivo pronto. Guarde em um lugar seguro.')}catch(e){dizB('O arquivo não foi baixado.')}};
+$('abrirarq').onclick=()=>$('arquivo').click();
+$('arquivo').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let pk;try{pk=JSON.parse(await f.text())}catch(x){return dizB('Esse arquivo não é uma cópia do Alvora.')}restaura(pk,'Arquivo restaurado.')};
+
+/* abertura */
+let fim=null,saiu=0;
+const fecha=()=>{clearTimeout(fim);$('abre').classList.add('sai')};
+function abertura(){const a=$('abre');a.classList.remove('vai','sai');void a.offsetWidth;a.classList.add('vai');clearTimeout(fim);fim=setTimeout(fecha,matchMedia('(prefers-reduced-motion:reduce)').matches?900:2300)}
+$('abre').onclick=fecha;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){solta();saiu=Date.now()}else{vira();if(saiu&&Date.now()-saiu>6e5)abertura()}});
+
+function vira(){const k=key(hoje());if(k!==ultimo){if(key(sel)===ultimo)sel=hoje();ultimo=k}const f=document.activeElement;if(!f||!f.closest('#marcas,#dias,#sem,#baks'))desenha();diario()}
+setInterval(vira,30000);
+dAbas();desenha();abertura();
+(async()=>{
+ const sem=t=>{diz(t);$('sinc').textContent=t};
+ const falha=()=>{if(!pronto)sem('Não consegui abrir seus dados. Os horários funcionam; recarregue para marcar.')};
+ const morreu=()=>{const j=pronto;pronto=false;if(j)sem('A conexão com sua conta caiu. Recarregue o app.');else falha();desenha()};
+ const t=setTimeout(falha,10000);
+ if(!(window.claude&&claude.use)){clearTimeout(t);return falha()}
+ claude.use('downloads').then(x=>{dl=x;dConta()}).catch(()=>{});
+ claude.use('user').then(async u=>{if(!u)return;const id=await u.id(),p=id&&await u.profiles([id]),n=p&&p[id]&&p[id].name;if(n){$('quem').textContent=n;NOME=n.split(' ')[0];dHoje()}}).catch(()=>{});
+ try{
+  db=await claude.use('db');if(!db){clearTimeout(t);return falha()}
+  let a=false,b=false;
+  const foi=()=>{if(a&&b&&!pronto){pronto=true;clearTimeout(t);diz('Toque para marcar. Toque de novo para desfazer.');$('sinc').textContent='Tudo é salvo na sua conta e aparece em qualquer aparelho em que você entrar com ela.'}desenha();diario()};
+  const certo=s=>!(s.metadata&&s.metadata.fromCache);
+  db.collection('days').onSnapshot(s=>{s.docs.forEach(d=>{const p='days/'+d.id;if(!ehData(d.id)||pend[p])return;reg[d.id]=limpa(d.data());if(certo(s))srv[p]={...reg[d.id]}});if(certo(s))a=true;foi()},morreu);
+  db.doc('config/plano').onSnapshot(s=>{if(!pend['config/plano']&&s.exists){const i=s.data().inicio;inicio=ehData(i)?i:null;if(certo(s))srv['config/plano']={inicio}}if(certo(s))b=true;foi()},morreu);
+  db.doc('config/rotina').onSnapshot(s=>{const r=s.exists&&leRot(s.data().json);if(r){rotina=DIAS=r;desenha()}},morreu);
+  db.collection('backups').onSnapshot(s=>{baks=s.docs.filter(d=>/^\d{4}-\d\d-\d\d(-antes)?$/.test(d.id)).map(d=>({id:d.id,d:d.data()})).sort((x,y)=>x.id<y.id?1:-1);if(certo(s))bakOk=true;dConta();diario()},()=>{bakOk=false;dizB('Não consegui abrir os backups. Recarregue o app.');dConta()});
+ }catch(e){clearTimeout(t);falha()}
+})();
+}</script></body></html>
